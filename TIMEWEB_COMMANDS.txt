@@ -1,0 +1,18 @@
+git clone https://github.com/your-repo/finance-bot.git
+cd finance-bot
+npm install
+npm install -g pm2
+cp .env.example .env
+nano .env
+mkdir -p logs
+pm2 delete finance-bot 2>/dev/null || true
+pm2 delete inngest-server 2>/dev/null || true
+pm2 start ./scripts/inngest.sh --name "inngest-server" --max-memory-restart 300M
+pm2 start npm --name "finance-bot" -- run dev --max-memory-restart 500M
+pm2 save
+pm2 startup
+pm2 list
+pm2 logs finance-bot
+pm2 restart finance-bot
+pm2 stop finance-bot
+pm2 delete finance-bot
